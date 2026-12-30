@@ -1,0 +1,34 @@
+name: Materialize C411 v2
+
+on:
+  push:
+    paths:
+      - 'c411_parts/**'
+      - '.github/workflows/materialize-c411.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  materialize:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Assemble and verify
+        shell: bash
+        run: |
+          set -euo pipefail
+          cat c411_parts/part01 c411_parts/part02 c411_parts/part03 c411_parts/part04 c411_parts/part05 c411_parts/part06 c411_parts/part07 c411_parts/part08 c411_parts/part09 > C411.cs3.tmp
+          echo "b7048343c50d1b424f7f7d9366057b190197062164c0f5eb5d994f96c9e0495e  C411.cs3.tmp" | sha256sum -c -
+          mv C411.cs3.tmp C411.cs3
+          cp c411_parts/plugins.json.new plugins.json.tmp
+          echo "4fa626555aa49e037b0991e5de063a0fa6062ab9e41ab5bbb760b2cf2ff23604  plugins.json.tmp" | sha256sum -c -
+          mv plugins.json.tmp plugins.json
+          git rm -r -q c411_parts
+          git rm -q -f .github/workflows/materialize-c411.yml .github/workflows/probe.yml || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add C411.cs3 plugins.json
+          git commit -m "Publish C411Provider v2"
+          git push
