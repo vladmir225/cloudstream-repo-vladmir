@@ -3,8 +3,13 @@ on:
   push:
     paths:
       - '.github/workflows/probe.yml'
+  workflow_dispatch:
 jobs:
-  probe:
-    runs-on: ubuntu-latest
+  probe-win:
+    runs-on: windows-latest
+    steps:
+      - run: echo ok
+  probe-mac:
+    runs-on: macos-latest
     steps:
       - run: echo ok
