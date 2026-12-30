@@ -334,5 +334,122 @@
     "iconUrl": "https://raw.githubusercontent.com/phisher98/Utils/refs/heads/main/Icons/moviebox.png",
     "apiVersion": 1,
     "fileHash": "sha256-b26e4450f0ee08e16a9f41e8501e2a1e064ec72c93987d9ddfc0a39e381c0c00"
+  },
+  {
+    "name": "C411Provider",
+    "internalName": "C411Provider",
+    "description": "Recherche de torrents sur c411.org via l'API Torznab. Ajoutez votre clé API (droit torznab:read) dans les réglages de l'extension.",
+    "url": "https://raw.githubusercontent.com/vladmir225/cloudstream-repo-vladmir/main/C411.cs3",
+    "status": 1,
+    "language": "fr",
+    "tvTypes": [
+      "Movie",
+      "TvSeries",
+      "Anime",
+      "Torrent"
+    ],
+    "authors": [
+      "Vladmir"
+    ],
+    "repositoryUrl": "https://github.com/vladmir225/cloudstream-repo-vladmir",
+    "apiVersion": 1,
+    "version": 1,
+    "fileSize": 17165,
+    "fileHash": "sha256-2af6504cd30580ca587d639eeccf1e2d440b6469793d22d46020d9c7604fe87e"
+  },
+  {
+    "name": "TorraStream",
+    "internalName": "TorraStream",
+    "description": "#1 Best Extension – MultiAPI-Based with 4K Torrent Support (Debian) Use Extension Settings",
+    "url": "https://raw.githubusercontent.com/phisher98/cloudstream-extensions-phisher/builds/TorraStream.cs3",
+    "status": 1,
+    "language": "en",
+    "tvTypes": [
+      "Movie",
+      "Torrent",
+      "AsianDrama",
+      "TvSeries",
+      "Anime"
+    ],
+    "authors": [
+      "Phisher98"
+    ],
+    "repositoryUrl": "https://github.com/phisher98/cloudstream-extensions-phisher",
+    "iconUrl": "https://raw.githubusercontent.com/phisher98/Utils/refs/heads/main/Icons/TorraStream.png",
+    "apiVersion": 1,
+    "version": 107,
+    "fileSize": 438905,
+    "fileHash": "sha256-54788118ce1ba3437f29ea4ad888fce734694867cfc94787aa6806f6601aae3f"
+  },
+  {
+    "name": "StreamPlay",
+    "internalName": "StreamPlay",
+    "description": "#1 best extension based on MultiAPI (inclut les torrents via les addons Stremio dans les réglages de l'extension ; ancien paquet StreamPlayTorrent)",
+    "url": "https://raw.githubusercontent.com/phisher98/cloudstream-extensions-phisher/builds/StreamPlay.cs3",
+    "status": 1,
+    "language": "en",
+    "tvTypes": [
+      "AsianDrama",
+      "TvSeries",
+      "Anime",
+      "Movie",
+      "Cartoon",
+      "AnimeMovie"
+    ],
+    "authors": [
+      "Phisher98",
+      "Hexated"
+    ],
+    "repositoryUrl": "https://github.com/phisher98/cloudstream-extensions-phisher",
+    "iconUrl": "https://raw.githubusercontent.com/phisher98/Utils/refs/heads/main/Icons/Streamplay.png",
+    "apiVersion": 1,
+    "version": 781,
+    "fileSize": 2684759,
+    "fileHash": "sha256-8f99d7a33f94f9b777625da22ad92376b975595a9e340605d00b3fea80d605a5"
+  },
+  {
+    "name": "StremioBridge",
+    "internalName": "StremioBridge",
+    "description": "Cinemeta + TMDB catalogs (browse/search movies, series & latest releases) with Torrentio + ThePirateBay+ playback sorted by audio language (French, English, Spanish, Italian, Portuguese). Playback addons are fetched in parallel and magnets carry reliable public trackers.",
+    "url": "https://raw.githubusercontent.com/rhoulou/TotalTorrent/main/StremioBridge_5.cs3",
+    "status": 1,
+    "language": "en",
+    "tvTypes": [
+      "Movie",
+      "TvSeries",
+      "Anime"
+    ],
+    "authors": [
+      "rhoulou"
+    ],
+    "repositoryUrl": "https://github.com/rhoulou/TotalTorrent",
+    "iconUrl": "https://torrentio.strem.fun/images/logo_v1.png",
+    "apiVersion": 1,
+    "version": 5,
+    "fileSize": 50140,
+    "fileHash": "sha256-5f100b903d7c738ac9a247003888b8f8d38a44c897e511ba93c9e6c5dffeab48"
+  },
+  {
+    "name": "StreamioLink",
+    "internalName": "StreamioLink",
+    "description": "Play streams from Stremio addons. Configure one catalog addon (default: Cinemeta) plus as many source addons as you like in the settings.",
+    "url": "https://raw.githubusercontent.com/Ashishsri2018/stremio-cloudstream/builds/StreamioLink.cs3",
+    "status": 1,
+    "language": "en",
+    "tvTypes": [
+      "Movie",
+      "TvSeries",
+      "Live",
+      "Torrent"
+    ],
+    "authors": [
+      "Ashishsri2018"
+    ],
+    "repositoryUrl": "https://github.com/Ashishsri2018/stremio-cloudstream",
+    "iconUrl": "https://raw.githubusercontent.com/Ashishsri2018/stremio-cloudstream/main/StreamioLink/icon.png",
+    "apiVersion": 1,
+    "version": 42,
+    "fileSize": 135031,
+    "fileHash": "sha256-ca2c548ea3e60216cfa731931b472d0606910ab32cf199253730cf08a81b0f2c"
   }
 ]
