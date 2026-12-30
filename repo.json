@@ -1,0 +1,14 @@
+{
+  "name": "Vladmir - Extensions FR & MovieBox",
+  "description": "Depot CloudStream unique regroupant les extensions francaises verifiees et MovieBoxProvider.",
+  "manifestVersion": 1,
+  "pluginLists": [
+    "https://raw.githubusercontent.com/zzikozz/frenchCS/refs/heads/builds/plugins.json",
+    "https://raw.githubusercontent.com/yorik100/Cloudstream/builds/plugins.json",
+    "https://raw.githubusercontent.com/vladmir225/cloudstream-repo-vladmir/main/plugins.json",
+    "https://raw.githubusercontent.com/mouradchaouche/cloudstream-frenchrepo/main/plugins.json",
+    "https://raw.githubusercontent.com/Nikola17/cloudstream-frenchstream/builds/plugins.json",
+    "https://github.com/aslafy-z/cloudstream-plugins/releases/download/catalog-stable/plugins.json",
+    "https://raw.githubusercontent.com/streamcraftlabs/cloudstream-plugin/builds/plugins.json"
+  ]
+}
