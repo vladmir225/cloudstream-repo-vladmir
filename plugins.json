@@ -353,9 +353,9 @@
     ],
     "repositoryUrl": "https://github.com/vladmir225/cloudstream-repo-vladmir",
     "apiVersion": 1,
-    "version": 3,
-    "fileSize": 18703,
-    "fileHash": "sha256-006b0a6fd741370cb158c3625177bb6e3997e7a534387470d07e728bcea73e27"
+    "version": 4,
+    "fileSize": 32969,
+    "fileHash": "sha256-1a9e3bd9c9b39570c752c3e76f257150414e2b0ace3a386733cddb2ff86cb3bf"
   },
   {
     "name": "TorraStream",
