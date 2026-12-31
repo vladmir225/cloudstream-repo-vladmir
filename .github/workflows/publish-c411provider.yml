@@ -11,19 +11,30 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Fetch, verify and publish C411Provider.cs3
+      - name: Fetch, verify and publish plugins.json
         shell: bash
         run: |
           set -euo pipefail
-          curl -fsSL -o /tmp/C411Provider.cs3 https://envs.sh/KoJ39YQn.cs3
-          actual=$(sha256sum /tmp/C411Provider.cs3 | awk '{print $1}')
+          curl -fsSL -o /tmp/plugins.json https://envs.sh/LPD5vwcV.json
+          actual=$(sha256sum /tmp/plugins.json | awk '{print $1}')
           echo "SHA256=$actual"
-          test "$actual" = "1a9e3bd9c9b39570c752c3e76f257150414e2b0ace3a386733cddb2ff86cb3bf"
-          test "$(stat -c %s /tmp/C411Provider.cs3)" = "32969"
-          cp /tmp/C411Provider.cs3 C411Provider.cs3
+          test "$actual" = "c4e4d52ee141b24dafea48600ae331e8889c2e0a150d7fd4a2d9a69985186919"
+          python3 - <<'PY'
+          import json
+          d = json.load(open('/tmp/plugins.json'))
+          assert len(d) == 21, len(d)
+          c = [p for p in d if p['internalName'] == 'C411Provider']
+          assert len(c) == 1
+          c = c[0]
+          assert c['url'] == 'https://raw.githubusercontent.com/vladmir225/cloudstream-repo-vladmir/main/C411Provider.cs3'
+          assert c['version'] == 4
+          assert 'fileHash' not in c and 'fileSize' not in c
+          PY
+          test -f C411Provider.cs3
+          cp /tmp/plugins.json plugins.json
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add C411Provider.cs3
+          git add plugins.json
           if git diff --cached --quiet; then echo "No change"; exit 0; fi
-          git commit -m "Publish C411Provider.cs3 (v4)"
+          git commit -m "Update plugins.json for C411Provider.cs3 (v4)"
           git push
