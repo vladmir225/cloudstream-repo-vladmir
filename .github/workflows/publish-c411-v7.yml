@@ -1,0 +1,33 @@
+name: Publish C411 v7
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch, verify and commit C411Provider-v7.cs3 and plugins.json
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -fsSL -o /tmp/C411Provider-v7.cs3 https://envs.sh/nR9W5oJI.cs3
+          curl -fsSL -o /tmp/plugins.json https://envs.sh/q3HSsUJd.json
+          sha256sum /tmp/C411Provider-v7.cs3 /tmp/plugins.json
+          echo "56f6ac5940a986fad13cddfaea8ceb96e0373fd75bd239db0f4ad7cadc96120c  /tmp/C411Provider-v7.cs3" | sha256sum -c -
+          echo "9019aae62949688312fc217b49cc72ea5c5bddf8a2846616f3c04f6179105a34  /tmp/plugins.json" | sha256sum -c -
+          cp /tmp/C411Provider-v7.cs3 C411Provider-v7.cs3
+          cp /tmp/plugins.json plugins.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add C411Provider-v7.cs3 plugins.json
+          if git diff --cached --quiet; then
+            echo "Already up to date"
+          else
+            git commit -m "Publish C411 v7 (C411Provider-v7.cs3) and update plugins.json"
+            git push
+          fi
