@@ -339,7 +339,7 @@
     "name": "C411Provider",
     "internalName": "C411Provider",
     "description": "Recherche de torrents sur c411.org via l'API Torznab. Ajoutez votre clé API (droit torznab:read) dans les réglages de l'extension.",
-    "url": "https://raw.githubusercontent.com/vladmir225/cloudstream-repo-vladmir/main/C411.cs3",
+    "url": "https://raw.githubusercontent.com/vladmir225/cloudstream-repo-vladmir/main/C411Provider.cs3",
     "status": 1,
     "language": "fr",
     "tvTypes": [
@@ -353,9 +353,7 @@
     ],
     "repositoryUrl": "https://github.com/vladmir225/cloudstream-repo-vladmir",
     "apiVersion": 1,
-    "version": 4,
-    "fileSize": 32969,
-    "fileHash": "sha256-1a9e3bd9c9b39570c752c3e76f257150414e2b0ace3a386733cddb2ff86cb3bf"
+    "version": 4
   },
   {
     "name": "TorraStream",
