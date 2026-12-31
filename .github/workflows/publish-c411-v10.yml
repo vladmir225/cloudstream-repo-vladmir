@@ -1,0 +1,24 @@
+name: publish-c411-v10
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Fetch files
+        run: |
+          curl -fsSL https://envs.sh/LSpEljvK.cs3 -o C411Provider-v10.cs3
+          curl -fsSL https://envs.sh/Lx6GNogS.json -o plugins.json
+          sha256sum C411Provider-v10.cs3 plugins.json
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add C411Provider-v10.cs3 plugins.json
+          git commit -m "Publish C411 v10 (C411Provider-v10.cs3) and update plugins.json"
+          git push origin HEAD:main
