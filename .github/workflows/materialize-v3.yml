@@ -1,0 +1,42 @@
+name: Materialize C411 v3
+
+on:
+  push:
+    paths:
+      - 'c411_parts_v3/**'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  materialize:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Assemble and verify
+        shell: bash
+        run: |
+          set -euo pipefail
+          for f in c1 c2 c3 c4 c5 c6; do test -f "c411_parts_v3/$f"; done
+          python3 -c "import hashlib,base64; r=lambda p: open(p).read().strip(); c1=r('c411_parts_v3/c1'); c1=c1[:3990]+'Vs1+'+c1[3990:] if len(c1)==4156 else c1; parts=[c1,r('c411_parts_v3/c2'),r('c411_parts_v3/c3'),r('c411_parts_v3/c4'),r('c411_parts_v3/c5'),r('c411_parts_v3/c6')]; exp=['0f36734f8497','7049c5b2bb15','1a5339623470','731a73e8cf53','38d9879a5c86','d76d3fa1d50b']; got=[hashlib.sha256(p.encode()).hexdigest()[:12] for p in parts]; print('chunks',got); assert got==exp; s=''.join(parts); assert len(s)==24940, len(s); d=base64.b64decode(s); assert len(d)==18703 and hashlib.sha256(d).hexdigest()=='006b0a6fd741370cb158c3625177bb6e3997e7a534387470d07e728bcea73e27'; open('/tmp/C411.cs3','wb').write(d); print('assembled ok')"
+          cp /tmp/C411.cs3 C411.cs3
+          git rm -r -q c411_parts_v3
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add C411.cs3
+          git commit -m "Publish C411Provider v3 file"
+          git push
+          ok=0
+          for i in $(seq 1 40); do
+            curl -sSL -H "Cache-Control: no-cache" https://raw.githubusercontent.com/vladmir225/cloudstream-repo-vladmir/main/C411.cs3 -o /tmp/raw-check.cs3 || true
+            h=$(sha256sum /tmp/raw-check.cs3 | cut -d' ' -f1)
+            echo "attempt $i: $h"
+            if [ "$h" = "006b0a6fd741370cb158c3625177bb6e3997e7a534387470d07e728bcea73e27" ]; then ok=1; break; fi
+            sleep 10
+          done
+          test "$ok" = "1"
+          python3 -c "import json; p=json.load(open('plugins.json')); [e.update(version=3,fileSize=18703,fileHash='sha256-006b0a6fd741370cb158c3625177bb6e3997e7a534387470d07e728bcea73e27') for e in p if e.get('internalName')=='C411Provider']; json.dump(p,open('plugins.json','w'),ensure_ascii=False,indent=2); open('plugins.json','a').write('\n')"
+          git add plugins.json
+          git commit -m "Publish C411Provider v3 metadata"
+          git push
