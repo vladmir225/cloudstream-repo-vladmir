@@ -24,7 +24,6 @@ jobs:
           cp /tmp/C411.cs3 C411.cs3
           python3 -c "import json; p=json.load(open('plugins.json')); [e.update(version=2,fileSize=32866,fileHash='sha256-b7048343c50d1b424f7f7d9366057b190197062164c0f5eb5d994f96c9e0495e') for e in p if e.get('internalName')=='C411Provider']; json.dump(p,open('plugins.json','w'),ensure_ascii=False,indent=2); open('plugins.json','a').write('\n')"
           git rm -r -q c411_parts
-          git rm -q -f .github/workflows/materialize-c411.yml .github/workflows/probe.yml || true
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add C411.cs3 plugins.json
